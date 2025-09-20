@@ -1,0 +1,35 @@
+ALGORITHM Sum_Distinct
+VAR
+    Tab1, Tab2 : array of integers
+    N, M, i, j, Sum : integer
+    check : boolean
+
+BEGIN
+    Sum ← 0
+
+    FOR i ← 0 TO N-1 DO
+        check ← FALSE
+        FOR j ← 0 TO M-1 DO
+            IF Tab1[i] = Tab2[j] THEN
+                check ← TRUE
+            END IF
+        END FOR
+        IF check = FALSE THEN
+            Sum ← Sum + Tab1[i]
+        END IF
+    END FOR
+
+    FOR j ← 0 TO M-1 DO
+        check ← FALSE
+        FOR i ← 0 TO N-1 DO
+            IF Tab2[j] = Tab1[i] THEN
+                check ← TRUE
+            END IF
+        END FOR
+        IF check = FALSE THEN
+            Sum ← Sum + Tab2[j]
+        END IF
+    END FOR
+
+    WRITE "The sum of distinct elements is: ", Sum
+END
